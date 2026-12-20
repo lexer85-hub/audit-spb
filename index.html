@@ -25,9 +25,9 @@
   <meta name="twitter:image" content="https://audit-spb.ru/images/optimized/hero-palace-soft-city-social-1200.jpg">
   <meta name="twitter:image:alt" content="Разведенный Дворцовый мост в Санкт-Петербурге">
   <link rel="icon" type="image/svg+xml" href="images/optimized/favicon-white.svg">
-  <link rel="stylesheet" href="index.css?v=cards-20261220">
+  <link rel="stylesheet" href="index.css?v=layout-20261220">
   <script src="analytics.js?v=20261113-metrika" defer></script>
-  <script src="site.js?v=map-gate-1" defer></script>
+  <script src="site.js?v=menu-20261220" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -159,15 +159,19 @@
   <header class="site-header" id="sec-03d2">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="СтАК — главная">
-        <img src="images/optimized/logo-160.webp" srcset="images/optimized/logo-160.webp 160w, images/optimized/logo-320.webp 320w" sizes="(max-width: 640px) 40px, 48px" width="160" height="139" alt="">
+        <img src="images/optimized/logo-160.webp" srcset="images/optimized/logo-160.webp 160w, images/optimized/logo-320.webp 320w" sizes="(max-width: 640px) 36px, 44px" width="160" height="139" alt="">
         <span>СтАК</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Меню <span aria-hidden="true">☰</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span aria-hidden="true"></span>Меню</button>
       <nav id="navigation" aria-label="Основная навигация">
         <a href="#sec-6db2">Услуги</a>
         <a href="#sec-69fc">О нас</a>
         <a href="#sec-a2cb">Контакты</a>
       </nav>
+      <div class="header-actions">
+        <a class="header-call" href="tel:+79112158515" aria-label="Позвонить по номеру +7 (911) 215-85-15"><span>+7 (911) 215-85-15</span></a>
+        <a class="header-mail" href="mailto:stak@audit-spb.ru" aria-label="Написать на почту stak@audit-spb.ru"><span>Написать</span></a>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -189,30 +193,39 @@
     <section class="section services" id="sec-6db2" aria-labelledby="services-title">
       <div class="container">
         <h2 id="services-title">Услуги</h2>
+        <p class="services-intro">Помогаем предпринимателям и бухгалтерам наладить учёт, подготовиться к налоговой проверке и оценить риски перед покупкой бизнеса.</p>
         <nav class="service-links" aria-label="Услуги компании">
           <a id="sec-0152" href="uchetnaya-politika.html">
-            <img src="images/optimized/service-policy-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
-            <span class="service-link-number" aria-hidden="true">01</span>
-            <h3 id="policy-title">Учётная политика</h3>
-            <p>Разработаем или обновим правила учёта.</p>
+            <div class="service-cover">
+              <img src="images/optimized/service-policy-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
+              <span class="service-link-number" aria-hidden="true">01</span>
+              <h3 id="policy-title">Учётная политика</h3>
+            </div>
+            <p>Составим или обновим учётную политику и согласуем её с вашей бухгалтерией.</p>
           </a>
           <a id="sec-3863" href="proverka-finansovogo-sostoyaniya.html">
-            <img src="images/optimized/service-finance-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
-            <span class="service-link-number" aria-hidden="true">02</span>
-            <h3 id="review-title">Финансовый анализ</h3>
-            <p>Проверим активы и оценим риски перед сделкой.</p>
+            <div class="service-cover">
+              <img src="images/optimized/service-finance-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
+              <span class="service-link-number" aria-hidden="true">02</span>
+              <h3 id="review-title">Финансовый анализ</h3>
+            </div>
+            <p>Проверим активы и обязательства компании. Выявим риски, которые могут повлиять на сделку.</p>
           </a>
           <a id="methodology" href="metodologiya-ucheta.html">
-            <img src="images/optimized/service-methodology-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
-            <span class="service-link-number" aria-hidden="true">03</span>
-            <h3 id="methodology-title">Методология учёта</h3>
-            <p>Покажем, как учесть нетипичные операции.</p>
+            <div class="service-cover">
+              <img src="images/optimized/service-methodology-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
+              <span class="service-link-number" aria-hidden="true">03</span>
+              <h3 id="methodology-title">Методология учёта</h3>
+            </div>
+            <p>Покажем, как отражать нестандартные операции в учёте и исправлять ошибки.</p>
           </a>
           <a id="sec-7f8d" href="buhgalterskie-nalogovye-konsultacii.html">
-            <img src="images/optimized/service-consulting-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
-            <span class="service-link-number" aria-hidden="true">04</span>
-            <h3 id="consultation-title">Консультации</h3>
-            <p>Ответим на вопросы по налогам и отчётности.</p>
+            <div class="service-cover">
+              <img src="images/optimized/service-consulting-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="">
+              <span class="service-link-number" aria-hidden="true">04</span>
+              <h3 id="consultation-title">Консультации</h3>
+            </div>
+            <p>Ответим на вопросы по налогам и отчётности. В письменном ответе укажем нормы закона.</p>
           </a>
         </nav>
       </div>
@@ -286,21 +299,51 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#sec-44bd" aria-label="СтАК — к началу страницы">СтАК</a>
-          <p>Бухгалтерские услуги и консалтинг</p>
+          <a class="brand" href="./" aria-label="СтАК — главная">
+            <img src="images/optimized/logo-160.webp" width="160" height="139" alt="" loading="lazy">
+            <span>СтАК</span>
+          </a>
+          <p>Бухгалтерские услуги и консалтинг</p>
+          <nav aria-label="О компании">
+            <a href="#sec-69fc">О нас</a>
+            <a href="#sec-a2cb">Контакты</a>
+          </nav>
         </div>
-        <button class="scroll-top" type="button" aria-label="Вернуться к началу страницы" hidden>Наверх</button>
+        <nav class="footer-services" aria-label="Услуги в подвале">
+          <a class="footer-heading" href="#sec-6db2">Услуги</a>
+          <a href="uchetnaya-politika.html">Учётная политика</a>
+          <a href="proverka-finansovogo-sostoyaniya.html">Финансовый анализ</a>
+          <a href="metodologiya-ucheta.html">Методология учёта</a>
+          <a href="buhgalterskie-nalogovye-konsultacii.html">Консультации</a>
+        </nav>
+        <div class="footer-contacts">
+          <a class="footer-phone" href="tel:+79112158515">+7 (911) 215-85-15</a>
+          <span>Пн–Пт, 10:00–18:00</span>
+          <a class="footer-email" href="mailto:stak@audit-spb.ru">stak@audit-spb.ru</a>
+        </div>
+        <div class="footer-office">
+          <p class="footer-heading">Санкт-Петербург</p>
+          <p>ул. Комиссара Смирнова, 15, офис 234</p>
+          <a class="footer-route" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~59.963052%2C30.348378" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+        </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">© 2024–2026 СтАК.<span>Все права защищены.</span></p>
-        <button class="consent-footer" id="consent-open" type="button" hidden>Изменить согласие на статистику</button>
+        <p class="footer-copyright">© 2024–2026 СтАК. Все права защищены.</p>
+        <button class="consent-footer" id="consent-open" type="button" hidden>Настройки статистики</button>
         <p class="footer-credit">Разработано <a href="https://d-ts.ru/">D-TS.RU</a></p>
+        <button class="scroll-top" type="button" aria-label="Вернуться к началу страницы" hidden>Наверх</button>
       </div>
     </div>
   </footer>
   <div class="reading-progress" aria-hidden="true" hidden><span></span></div>
   <section class="consent-banner" id="consent-banner" data-nosnippet role="region" aria-labelledby="consent-title" hidden>
-    <div><h2 id="consent-title">Разрешить сбор статистики?</h2><p>Яндекс Метрика использует cookie для статистики посещений. До вашего согласия счётчик не загружается. Выбор сохраняется на 180 дней и меняется внизу страницы. Вебвизор и карта кликов отключены.</p></div>
+    <div>
+      <h2 id="consent-title">Разрешить Яндекс Метрике использовать cookie для статистики?</h2>
+      <details>
+        <summary>Подробнее</summary>
+        <p>До вашего согласия счётчик не загружается. Выбор сохраняется на 180 дней. Его можно изменить внизу страницы. Вебвизор и карта кликов отключены.</p>
+      </details>
+    </div>
     <div class="consent-actions">
       <button type="button" class="consent-button consent-primary" id="consent-accept">Да</button>
       <button type="button" class="consent-button" id="consent-reject">Нет</button>

@@ -19,6 +19,14 @@ if (menuButton && navigation) {
   navigation.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeMenu();
   });
+  function closeOutsideMenu(event) {
+    if (menuButton.getAttribute('aria-expanded') === 'true'
+        && !menuButton.contains(event.target) && !navigation.contains(event.target)) {
+      closeMenu();
+    }
+  }
+  document.addEventListener('pointerdown', closeOutsideMenu);
+  document.addEventListener('focusin', closeOutsideMenu);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       closeMenu(true);

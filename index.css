@@ -6,12 +6,18 @@
   --text: #ffffff;
   --muted: #dddddd;
   --accent: #a8cff1;
-  /* Gold tones from the service photographs. */
-  --gold: #be945d;
-  --gold-light: #d1ae80;
-  --gold-highlight: #e4c59d;
+  /* Warm metal tones from the service photographs. */
+  --gold: #c29957;
+  --gold-light: #debc80;
+  --gold-highlight: #f3daa6;
   --bronze: #7e5a2e;
-  --gold-fill: linear-gradient(110deg, var(--gold), var(--gold-highlight) 48%, #c59d67);
+  --gold-metal: linear-gradient(112deg, #ba8b48, #dcb572 16%, #fce7b6 29%, #e8c788 38%,
+    var(--gold) 57%, #d4aa63 68%, #f1d697 84%, #ba8d4e);
+  --gold-fill:
+    linear-gradient(#fff5d580, transparent 4%, transparent 92%, #62370c40),
+    repeating-linear-gradient(0deg, #fff7da14 0 .5px, #70410008 .5px 1px, transparent 1px 2.5px,
+      #fffae30b 2.5px 3.5px, transparent 3.5px 5px),
+    var(--gold-metal);
   --button-hover: #e8eaeb;
   --button-hover-border: #aeb3b6;
   --width: 1140px;
@@ -98,9 +104,51 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
 .header-actions .header-mail, .contact-route, .requisites-download {
   padding: 6px 20px;
   color: #17191c;
-  background: var(--gold-light) var(--gold-fill);
+  background-color: var(--gold-light);
+  background-image: var(--gold-fill);
 }
-.header-actions .header-mail:hover, .contact-route:hover, .requisites-download:hover { background: var(--gold-highlight); color: #17191c; }
+.header-actions .header-mail:hover, .contact-route:hover, .requisites-download:hover {
+  color: #17191c;
+  box-shadow: inset 0 0 0 4em #fff0c72e;
+}
+/* Keep the light behind the label and the existing mail, route and download icons. */
+@media screen and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.header-mail, .contact-route, .requisites-download) {
+    position: relative;
+    isolation: isolate;
+    transition: box-shadow .22s ease;
+  }
+  .header-mail::after, .contact-route::before, .requisites-download::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .24s ease-out;
+    background-image:
+      linear-gradient(112deg, transparent 41%, #ffedc544 47%, #fffbe6b3 49%, #ffffff30 51%,
+        transparent 53%, #fff6cf66 55%, transparent 58%),
+      radial-gradient(ellipse 42px 2px at var(--light-x, 50%) 1px, #fffef1, transparent),
+      radial-gradient(ellipse 30px 2px at var(--light-x, 50%) 100%, #fff6d8d9, transparent),
+      radial-gradient(ellipse 76px 46px at var(--light-x, 50%) var(--light-y, 50%),
+        #fffbe5ed, #ffeab0a6 38%, #ffdf851f 80%, transparent);
+    background-size: 250% 100%, auto, auto, auto;
+    background-position: 100% 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+  }
+  .header-actions .header-mail.is-lit, .contact-route.is-lit, .requisites-download.is-lit {
+    box-shadow: 0 3px 16px -4px #c28b40a1, 0 0 6px #f4c2784d;
+  }
+  .header-mail.is-lit::after, .contact-route.is-lit::before, .requisites-download.is-lit::before {
+    opacity: 1;
+    transition-duration: .15s;
+    animation: gold-sheen .86s cubic-bezier(.22, .58, .36, 1) both;
+  }
+  @keyframes gold-sheen {
+    to { background-position: 0 0, 0 0, 0 0, 0 0; }
+  }
+}
 .header-mail::before, .contact-mail::before {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='4.5' width='20' height='15' rx='1.8'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
 }
@@ -419,7 +467,7 @@ li + li { margin-top: 10px; }
   .brand span { font-size: 1.75rem; }
   .header-actions { margin-left: auto; gap: 0; }
   .header-actions .header-call { border: 0; }
-  .header-actions .header-mail, .header-actions .header-mail:hover { padding: 0; background: transparent; color: var(--gold-light); }
+  .header-actions .header-mail, .header-actions .header-mail:hover { padding: 0; background: transparent; color: var(--gold-light); box-shadow: none; }
   .header-actions a::before { width: 22px; height: 22px; }
   .menu-toggle { display: inline-flex; order: 1; position: relative; }
   .menu-toggle::after { content: ""; position: absolute; left: 0; width: 1px; height: 22px; background: #555; }
@@ -554,7 +602,7 @@ li + li { margin-top: 10px; }
 .consent-primary { background: #333; color: white; border-color: #333; }
 .consent-primary:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
 .reading-progress { position: fixed; z-index: 900; inset: 0 0 auto; height: 3px; pointer-events: none; }
-.reading-progress span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.reading-progress span { display: block; height: 100%; background: var(--gold) var(--gold-metal); transform: scaleX(0); transform-origin: left; }
 .scroll-top { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px; border: 0; background: transparent; color: white; font-size: .8125rem; white-space: nowrap; }
 .scroll-top::after { width: 18px; margin-left: 10px; transform: rotate(-90deg); }
 @media (prefers-reduced-motion: no-preference) {

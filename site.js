@@ -58,7 +58,8 @@ if (menuButton && navigation) {
   const topButton = document.querySelector('.scroll-top');
   if (topButton) topButton.hidden = false;
   const sections = [...document.querySelectorAll('main > section')];
-  const navLinks = [...document.querySelectorAll('#navigation a')];
+  // Only links within this page follow the scroll position.
+  const navLinks = [...document.querySelectorAll('#navigation a[href^="#"]')];
   let pending = false;
   function update() {
     pending = false;

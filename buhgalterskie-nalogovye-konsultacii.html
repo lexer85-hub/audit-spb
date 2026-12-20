@@ -17,9 +17,10 @@
   <meta property="og:image" content="https://audit-spb.ru/images/optimized/hero-palace-soft-city-social-1200.jpg">
   <meta property="og:image:alt" content="Разведенный Дворцовый мост в Санкт-Петербурге">
   <link rel="icon" type="image/svg+xml" href="images/optimized/favicon-white.svg">
-  <link rel="stylesheet" href="index.css?v=services-20261220">
+  <link rel="stylesheet" href="index.css?v=services-20261220-2">
+  <link rel="stylesheet" href="services.css?v=20261220">
   <script src="analytics.js?v=20261113-metrika" defer></script>
-  <script src="site.js?v=map-gate-1" defer></script>
+  <script src="site.js?v=services-20261220" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +60,7 @@
 }
   </script>
 </head>
-<body>
+<body class="service-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" id="sec-03d2">
     <div class="container header-inner">
@@ -70,61 +71,87 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Меню <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="Основная навигация">
         <a href="./#sec-69fc">О нас</a>
-        <a href="./#sec-6db2">Услуги</a>
+        <a href="./#sec-6db2" aria-current="location">Услуги</a>
         <a href="./#sec-a2cb">Контакты</a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="section service-landing-hero" aria-labelledby="page-title">
+    <section class="service-hero" aria-labelledby="page-title">
+      <img class="service-photo" src="images/optimized/service-consulting-1774.webp"
+        srcset="images/optimized/service-consulting-1000.webp 1000w, images/optimized/service-consulting-1774.webp 1774w"
+        sizes="(max-width: 720px) 140vw, 100vw" width="1774" height="887" fetchpriority="high" alt="">
       <div class="container">
-        <nav class="service-landing-trail" aria-label="Путь к странице">
+        <nav class="service-trail" aria-label="Путь к странице">
           <a href="./">Главная</a>
           <a href="./#sec-6db2">Услуги</a>
-          <span aria-current="page">Бухгалтерские и налоговые консультации</span>
+          <span aria-current="page">Консультации</span>
         </nav>
-        <h1 id="page-title">Бухгалтерские и налоговые консультации в Санкт-Петербурге</h1>
-        <p>Разбираем вопросы бухгалтерского и налогового учёта, отчётности и отражения конкретных операций. Консультируем устно и письменно, разово или на абонементном обслуживании.</p>
-        <div class="service-landing-actions">
-          <a class="button" href="mailto:stak@audit-spb.ru?subject=%D0%A1%D1%82%D0%90%D0%9A%20%E2%80%94%20%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8">Записаться на консультацию</a>
-          <a class="button button-outline" href="tel:+79112158515">Позвонить в СтАК</a>
+        <h1 id="page-title" class="long-title">Бухгалтерские и налоговые консультации в Санкт-Петербурге</h1>
+        <p>Разбираем вопросы учёта и отчётности, помогаем отразить конкретные операции. Консультируем устно и письменно, разово или на абонементном обслуживании.</p>
+        <div class="service-actions">
+          <a class="button" href="mailto:stak@audit-spb.ru?subject=%D0%A1%D1%82%D0%90%D0%9A%20%E2%80%94%20%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.8"/><path d="m3 6 9 7 9-7"/></svg>
+            Задать вопрос
+          </a>
+          <a class="button button-outline" href="tel:+79112158515">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2.5H5a2.5 2.5 0 0 0-2.5 2.8 19 19 0 0 0 16.2 16.2 2.5 2.5 0 0 0 2.8-2.5v-2.7a2 2 0 0 0-1.6-2l-3.5-.8a2 2 0 0 0-1.9.6l-1.4 1.5a15 15 0 0 1-4.7-4.7L10 9.5a2 2 0 0 0 .6-1.9l-.9-3.5a2 2 0 0 0-2.2-1.6Z"/></svg>
+            +7 (911) 215-85-15
+          </a>
         </div>
       </div>
     </section>
-    <section class="section section-muted" aria-label="Порядок работы">
-      <div class="container service-landing-grid">
-        <div>
-          <h2>С чем можно обратиться</h2>
-          <ul>
-            <li>Уточнить, как отразить операцию в учёте и отчётности.</li>
-            <li>Обсудить налоговые риски договора или отдельной операции.</li>
-            <li>Разобрать документы и определить, каких сведений не хватает для ответа.</li>
-          </ul>
-        </div>
-        <div>
-          <h2>Что подготовить к обсуждению</h2>
-          <ul>
-            <li>Коротко опишите ситуацию и сформулируйте вопрос.</li>
-            <li>Укажите период, систему налогообложения и желаемый формат ответа.</li>
-            <li>Если вопрос связан с договором или документами, перечислите, какие документы есть.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section class="section service-landing-result" aria-labelledby="result-title">
+    <section class="section service-scope" aria-labelledby="scope-title">
       <div class="container">
-        <h2 id="result-title">Что вы получите</h2>
-        <p>Вы получите разъяснение по вашей ситуации. Для письменного ответа подберём ссылки на нормы и применимые разъяснения. Разовая консультация стоит от 2 500 ₽ за час, точная стоимость зависит от сложности вопроса.</p>
-        <div class="service-landing-actions">
-          <a class="button" href="mailto:stak@audit-spb.ru?subject=%D0%A1%D1%82%D0%90%D0%9A%20%E2%80%94%20%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8">Записаться на консультацию</a>
-          <a class="button button-outline" href="./#sec-a2cb">Контакты и адрес офиса</a>
-        </div>
-        <ul class="service-landing-related" aria-label="Другие услуги СтАК">
-          <li><a href="uchetnaya-politika.html">Учётная политика</a></li>
-          <li><a href="proverka-finansovogo-sostoyaniya.html">Проверка финансового состояния</a></li>
+        <h2 id="scope-title">С чем можно обратиться</h2>
+        <ul class="service-points" role="list">
+          <li>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11c-4-3-12-4-20-4v32c8 0 16 1 20 4 4-3 12-4 20-4V7c-8 0-16 1-20 4Zm0 0v32"/><path class="brass" d="m10 16 8 1m-8 6 8 1m12-7 8-1m-8 8 8-1m-8 8 6-1"/></svg>
+            <h3>Учёт и отчётность</h3>
+            <p>Подскажем, как отразить конкретную операцию в бухгалтерском и налоговом учёте и в отчётности.</p>
+          </li>
+          <li>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c5 4 11 6 18 7 0 16-5 27-18 33C11 38 6 27 6 11c7-1 13-3 18-7Z"/><path class="brass" d="m16 23 6 6 11-12"/></svg>
+            <h3>Налоговые риски</h3>
+            <p>Обсудим налоговые риски договора или отдельной операции.</p>
+          </li>
+          <li>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 43H7V4h21l9 9v8M28 4v10h9M14 15h7m-7 7h11m-11 7h5"/><g class="brass"><circle cx="32" cy="32" r="9"/><path d="m39 39 5 5"/></g></svg>
+            <h3>Разбор документов</h3>
+            <p>Изучим документы и определим, каких сведений не хватает для ответа на ваш вопрос.</p>
+          </li>
         </ul>
       </div>
     </section>
+    <div class="section section-muted">
+      <div class="container service-summary">
+        <section class="service-prep" aria-labelledby="prep-title">
+          <h2 id="prep-title">Что подготовить к обсуждению</h2>
+          <ul role="list">
+            <li>Коротко опишите ситуацию и сформулируйте вопрос.</li>
+            <li>Укажите период, систему налогообложения и желаемый формат ответа.</li>
+            <li>Если вопрос связан с договором или другими документами, перечислите, что у вас есть.</li>
+          </ul>
+        </section>
+        <section class="service-outcome" aria-labelledby="result-title">
+          <h2 id="result-title">Что вы получите</h2>
+          <p>Разъяснение по вашей ситуации в устной или письменной форме. Для письменного ответа подберём ссылки на нормы и применимые разъяснения.</p>
+          <p>Разовая консультация стоит <strong>от 2&nbsp;500&nbsp;₽ за час</strong>. Точная стоимость зависит от сложности вопроса.</p>
+          <div class="service-actions">
+            <a class="button" href="mailto:stak@audit-spb.ru?subject=%D0%A1%D1%82%D0%90%D0%9A%20%E2%80%94%20%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8">Задать вопрос</a>
+            <a href="./#sec-a2cb">Контакты и адрес офиса</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <nav class="container service-others" aria-labelledby="others-title">
+      <h2 id="others-title">Другие услуги</h2>
+      <div class="service-options">
+        <a href="uchetnaya-politika.html"><span aria-hidden="true">01</span>Учётная политика<span aria-hidden="true">↗</span></a>
+        <a href="proverka-finansovogo-sostoyaniya.html"><span aria-hidden="true">02</span>Финансовый анализ<span aria-hidden="true">↗</span></a>
+        <a href="./#methodology"><span aria-hidden="true">03</span>Методология учёта<span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
   </main>
   <footer class="site-footer" id="sec-f9e6">
     <div class="container">
@@ -143,11 +170,18 @@
     </div>
   </footer>
   <section class="consent-banner" id="consent-banner" data-nosnippet role="region" aria-labelledby="consent-title" hidden>
-    <div><h2 id="consent-title">Разрешить сбор статистики?</h2><p>Яндекс Метрика использует cookie для статистики посещений. До вашего согласия счётчик не загружается. Выбор сохраняется на 180 дней и меняется внизу страницы. Вебвизор и карта кликов отключены.</p></div>
+    <div>
+      <h2 id="consent-title">Разрешить Яндекс Метрике использовать cookie для статистики?</h2>
+      <details>
+        <summary>Подробнее</summary>
+        <p>До вашего согласия счётчик не загружается. Выбор сохраняется на 180 дней. Его можно изменить внизу страницы. Вебвизор и карта кликов отключены.</p>
+      </details>
+    </div>
     <div class="consent-actions">
       <button type="button" class="consent-button consent-primary" id="consent-accept">Да</button>
       <button type="button" class="consent-button" id="consent-reject">Нет</button>
     </div>
   </section>
+  <div class="reading-progress" aria-hidden="true" hidden><span></span></div>
 </body>
 </html>

@@ -23,7 +23,7 @@ main svg {
 .service-hero {
   padding: 16px 0 40px;
   overflow: clip;
-  background: #101216;
+  background: var(--navy);
   color: white;
 }
 .service-photo, .service-hero::before {
@@ -37,7 +37,7 @@ main svg {
 }
 .service-hero::before {
   content: "";
-  background: linear-gradient(90deg, #101216ee, #101216d9 30%, #101216b3 48%, transparent 67%);
+  background: linear-gradient(90deg, var(--navy) 15%, rgb(var(--navy-rgb) / .93) 32%, rgb(var(--navy-rgb) / .76) 49%, transparent 68%);
   z-index: -1;
 }
 .service-trail {
@@ -130,7 +130,7 @@ main svg {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-block: 20px;
+  padding: 20px 12px;
   border-block: 1px solid var(--line);
   font-size: 1.125rem;
   font-weight: bold;
@@ -139,11 +139,15 @@ main svg {
 }
 .service-options span { font-weight: normal; color: var(--bronze); }
 .service-options a::after { margin-left: auto; width: 22px; color: var(--bronze); }
-.service-options a:is(:hover, :focus-visible)::after { color: var(--ink); }
-.service-options a:hover { border-color: var(--gold); color: var(--bronze); }
+.service-options a:is(:hover, :focus-visible, :active) {
+  background-color: var(--button-ivory);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.service-options a:is(:hover, :focus-visible, :active)::after { color: var(--navy); }
 
 @media (max-width: 1050px) {
-  .service-hero::before { background: linear-gradient(90deg, #101216f0, #101216d9 35%, #101216b3 54%, transparent 75%); }
+  .service-hero::before { background: linear-gradient(90deg, var(--navy) 12%, rgb(var(--navy-rgb) / .93) 35%, rgb(var(--navy-rgb) / .78) 55%, transparent 76%); }
   .service-hero p { font-size: 1rem; max-width: min(55%, 500px); }
   .service-actions .button { padding-inline: 16px; }
   .service-options a { font-size: 1rem; gap: 12px; }
@@ -159,7 +163,7 @@ main svg {
   .section, .service-others { padding-block: 38px; }
   .service-hero { padding: 22px 0 40vw; }
   .service-photo { left: auto; width: 140%; max-width: none; object-fit: contain; object-position: right bottom; }
-  .service-hero::before { top: auto; height: 70vw; background: linear-gradient(180deg, #101216 1%, #101216cc 18%, transparent 46%); }
+  .service-hero::before { top: auto; height: 70vw; background: linear-gradient(180deg, var(--navy) 1%, rgb(var(--navy-rgb) / .8) 18%, transparent 46%); }
   .service-trail { font-size: .8125rem; margin-bottom: 16px; }
   .service-trail, .service-trail a { column-gap: 11px; }
   .service-hero h1 { max-width: 12em; font-size: clamp(1.8rem, 9.2vw, 2.75rem); }

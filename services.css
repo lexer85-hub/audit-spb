@@ -1,4 +1,4 @@
-/* Shared by the three individual service pages. */
+/* Shared by the individual service pages. */
 .service-page {
   --gold: #c3a16a;
   --ink: #1b2028;
@@ -53,14 +53,17 @@ main svg {
   font-size: .875rem;
   color: #d3d4d7;
 }
-.service-trail a { display: inline-flex; align-items: center; gap: 16px; padding-right: 2px; text-decoration: none; }
-.service-trail a::after {
+.service-trail a { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+.service-trail a::after, .consent-banner summary::before {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l4 4-4 4'/%3E%3C/svg%3E");
   content: "";
-  width: 6px;
-  height: 6px;
-  border: solid var(--gold);
-  border-width: 1px 1px 0 0;
-  transform: rotate(45deg);
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background-color: var(--gold);
+  -webkit-mask: var(--chevron) center / contain no-repeat;
+  mask: var(--chevron) center / contain no-repeat;
+  forced-color-adjust: none;
 }
 .service-trail a:hover { color: white; text-decoration: underline; }
 .service-trail span { color: white; }
@@ -153,8 +156,9 @@ main svg {
   line-height: 1.35;
   text-decoration: none;
 }
-.service-options span { font-weight: normal; color: #88652f; }
-.service-options span:last-child { margin-left: auto; font-size: 1.375rem; color: var(--ink); }
+.service-options span { font-weight: normal; color: var(--bronze); }
+.service-options a::after { margin-left: auto; width: 22px; color: var(--bronze); }
+.service-options a:is(:hover, :focus-visible)::after { color: var(--ink); }
 .service-options a:hover { border-color: var(--gold); color: #795826; }
 
 .consent-banner {
@@ -169,7 +173,10 @@ main svg {
   box-shadow: 0 -4px 24px #15181f1a;
 }
 .consent-banner h2 { font-size: 1rem; line-height: 1.35; margin-bottom: 2px; }
-.consent-banner summary { width: fit-content; color: #51555a; cursor: pointer; font-size: .875rem; }
+.consent-banner summary { display: flex; align-items: center; gap: 8px; width: fit-content; color: #51555a; cursor: pointer; font-size: .875rem; list-style: none; }
+.consent-banner summary::-webkit-details-marker { display: none; }
+.consent-banner summary::before { background-color: var(--bronze); }
+.consent-banner details[open] summary::before { transform: rotate(90deg); }
 .consent-banner p { margin-top: 8px; }
 .consent-primary { background: var(--ink); }
 

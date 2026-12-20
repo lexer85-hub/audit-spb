@@ -34,8 +34,8 @@ assert sum(tag == 'h1' for tag, _ in main.tags) == 1, 'Exactly one h1 required'
 text = (ROOT / 'index.html').read_text()
 assert all(value not in text for value in ('nicepage.js', 'jquery.js', 'nicepage.css', 'fonts.googleapis.com'))
 maps = [data for tag, data in main.tags if tag == 'iframe']
-assert len(maps) == 1 and urlsplit(maps[0]['src']).hostname == 'yandex.ru', 'Expected a Yandex map'
-assert maps[0].get('loading') == 'lazy' and maps[0].get('title'), 'Map needs lazy loading and an accessible title'
+assert len(maps) == 1 and urlsplit(maps[0]['data-map-src']).hostname == 'yandex.ru', 'Expected a Yandex map'
+assert 'src' not in maps[0] and 'IntersectionObserver' in (ROOT / 'site.js').read_text() and maps[0].get('title'), 'Map needs lazy loading and an accessible title'
 assert 'maps.google.com' not in text, 'Old Google map must be removed'
 assert 'mailto:stak@audit-spb.ru' in text and 'tel:+79112158515' in text
 schema = build_checks['validate_homepage'](ROOT, 'https://audit-spb.ru/', pages)

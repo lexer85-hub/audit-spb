@@ -139,7 +139,7 @@ def validate_homepage(directory, base_url, pages):
             and isinstance(geo.get('latitude'), (int, float)) and -90 <= geo['latitude'] <= 90
             and isinstance(geo.get('longitude'), (int, float)) and -180 <= geo['longitude'] <= 180,
             'Invalid business coordinates')
-    maps = [data.get('src') for tag, data in page.tags if tag == 'iframe']
+    maps = [data.get('data-map-src') for tag, data in page.tags if tag == 'iframe']
     require(organization.get('hasMap') in maps, 'Structured map must match the visible map')
     catalog = organization.get('hasOfferCatalog', {})
     offers = catalog.get('itemListElement', [])

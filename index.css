@@ -275,3 +275,21 @@ li + li { margin-top: 10px; }
 .menu-toggle:hover, .scroll-top:hover, .consent-footer:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
 
 @media print { .site-header { position: static; } section, article { scroll-margin-top: 0; } }
+
+.map-gate { position: relative; isolation: isolate; }
+.map-gate > .map-activate {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%;
+  margin: 0; padding: 0; background: transparent; border: 0; cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.map-gate > .map-activate[hidden] { display: none; }
+.map-gate > .map-activate:focus-visible { outline: 3px solid #2275af; outline-offset: -3px; }
+.map-activate > span {
+  position: absolute; top: 12px; left: 12px; padding: 8px 13px;
+  color: white; background: rgba(6,40,63,.83); border-radius: 20px;
+  font: 500 14px/1.35 Arial,sans-serif; text-transform: none; letter-spacing: normal;
+  box-shadow: 0 2px 6px #06283f22;
+}
+@media (max-width: 600px) {
+  .map-activate > span { top: 10px; left: 8px; padding: 7px 9px; font-size: 12px; }
+}

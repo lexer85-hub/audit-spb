@@ -78,7 +78,7 @@ main svg {
 .service-actions .button-outline { border-color: #ffffffb3; }
 .service-actions .button-outline:not(:hover) { background: #10121659; }
 
-.service-others :focus-visible { outline-color: #815c20; }
+.service-others :focus-visible { outline-color: var(--bronze); }
 .service-points {
   display: grid;
   margin: 36px 0 0;
@@ -90,7 +90,7 @@ main svg {
 .service-points li:not(:last-child) { padding-right: var(--space); }
 .service-points li + li { margin: 0; border-left: 1px solid var(--line); padding-left: var(--space); }
 .service-points svg { margin: 0 0 18px -3px; }
-.service-points .brass { stroke: #ad8242; stroke-width: 2.2; }
+.service-points .brass { stroke: #a48257; stroke-width: 2.2; }
 .service-points h3 { margin-bottom: 10px; font-size: 1.375rem; letter-spacing: -.015em; }
 .service-points p, .service-prep li { color: #444950; }
 
@@ -110,7 +110,7 @@ main svg {
   margin: 7px 0 0 2px;
   width: 15px;
   height: 8px;
-  border: solid #966e32;
+  border: solid var(--bronze);
   border-width: 0 0 2px 2px;
   transform: rotate(-45deg);
 }
@@ -126,8 +126,8 @@ main svg {
 .service-outcome .service-actions { gap: 10px 24px; }
 .service-outcome .button { background: white; border-color: white; color: var(--ink); }
 .service-outcome a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
-.service-outcome a:not(.button):hover { color: #e6c690; }
-.service-outcome :focus-visible { outline-color: #f5cf75; }
+.service-outcome a:not(.button):hover { color: var(--gold-light); }
+.service-outcome :focus-visible { outline-color: var(--gold-light); }
 
 .service-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 .service-options a {
@@ -144,7 +144,7 @@ main svg {
 .service-options span { font-weight: normal; color: var(--bronze); }
 .service-options a::after { margin-left: auto; width: 22px; color: var(--bronze); }
 .service-options a:is(:hover, :focus-visible)::after { color: var(--ink); }
-.service-options a:hover { border-color: var(--gold); color: #795826; }
+.service-options a:hover { border-color: var(--gold); color: var(--bronze); }
 
 @media (max-width: 1050px) {
   .service-hero::before { background: linear-gradient(90deg, #101216f0, #101216d9 35%, #101216b3 54%, transparent 75%); }

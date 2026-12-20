@@ -11,13 +11,8 @@
   --gold-light: #debc80;
   --gold-highlight: #f3daa6;
   --bronze: #7e5a2e;
-  --gold-metal: linear-gradient(112deg, #ba8b48, #dcb572 16%, #fce7b6 29%, #e8c788 38%,
-    var(--gold) 57%, #d4aa63 68%, #f1d697 84%, #ba8d4e);
-  --gold-fill:
-    linear-gradient(#fff5d580, transparent 4%, transparent 92%, #62370c40),
-    repeating-linear-gradient(0deg, #fff7da14 0 .5px, #70410008 .5px 1px, transparent 1px 2.5px,
-      #fffae30b 2.5px 3.5px, transparent 3.5px 5px),
-    var(--gold-metal);
+  --button-ink: #1b2c3d;
+  --button-ivory: #f6f3eb;
   --button-hover: #e8eaeb;
   --button-hover-border: #aeb3b6;
   --width: 1140px;
@@ -87,7 +82,7 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
 }
 .header-actions { gap: 24px; }
 .header-actions a { gap: 9px; justify-content: center; }
-.header-actions a::before, .contact-details a::before, .footer-phone::before {
+.header-actions a::before, .actions .button::before, .contact-details a::before, .footer-phone::before {
   content: "";
   flex: none;
   width: 20px;
@@ -96,80 +91,47 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
-.header-call::before, .contact-phone::before, .footer-phone::before {
+.header-call::before, .contact-phone::before, .footer-phone::before, .actions .button[href^="tel:"]::before {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4.6 3H8l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v3.4a2 2 0 0 1-2.2 1.9A18.2 18.2 0 0 1 2.7 5.2 2 2 0 0 1 4.6 3Z'/%3E%3C/svg%3E");
-  color: var(--gold-light);
 }
+.header-actions a::before, .footer-phone::before { color: var(--gold-light); }
 .header-actions .header-call:hover { color: var(--gold-light); }
-.header-mail, .contact-route, .requisites-download { padding: 6px 20px; }
+.header-mail, .contact-route, .requisites-download {
+  border: 1px solid transparent;
+  padding: 6px 20px;
+  border-radius: 3px;
+}
+.header-mail { border-color: #ffffff75; }
+.header-mail:is(:hover, :focus-visible) { border-color: #ffffffb3; background: #ffffff10; }
 .button {
-  --button-border: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   text-align: center;
-  min-height: 48px;
+  min-height: 52px;
   padding: 12px 24px;
-  border: var(--button-border) solid white;
-  background: white;
-  color: #1a1a1a;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--button-ivory);
+  color: var(--button-ink);
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
   line-height: 1.4;
 }
-.button:not(.gold-button):hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
-.button-outline { background: transparent; color: white; }
-a.gold-button {
-  border-color: transparent;
-  color: #17191c;
-  background-color: var(--gold-light);
-  background-image: var(--gold-fill);
-  background-origin: border-box;
+.button:hover, .button:focus-visible { background: #e0e8ee; color: var(--button-ink); }
+.button-outline {
+  color: white;
+  background: #0d182699;
+  border-color: #ffffffa8;
 }
-.gold-button:hover {
-  color: #17191c;
-  box-shadow: inset 0 0 0 4em #fff0c72e;
+.button-outline:is(:hover, :focus-visible) {
+  color: white;
+  background: #0d1826cc;
+  border-color: white;
 }
-/* Keep the light behind the label and the existing mail, route and download icons. */
-@media screen and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .gold-button {
-    position: relative;
-    isolation: isolate;
-    transition: box-shadow .22s ease;
-  }
-  .gold-button.header-mail::after, .gold-button:not(.header-mail)::before {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--button-border, 0px));
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .24s ease-out;
-    background-image:
-      linear-gradient(112deg, transparent 41%, #ffedc544 47%, #fffbe6b3 49%, #ffffff30 51%,
-        transparent 53%, #fff6cf66 55%, transparent 58%),
-      radial-gradient(ellipse 42px 2px at var(--light-x, 50%) 1px, #fffef1, transparent),
-      radial-gradient(ellipse 30px 2px at var(--light-x, 50%) 100%, #fff6d8d9, transparent),
-      radial-gradient(ellipse 76px 46px at var(--light-x, 50%) var(--light-y, 50%),
-        #fffbe5ed, #ffeab0a6 38%, #ffdf851f 80%, transparent);
-    background-size: 250% 100%, auto, auto, auto;
-    background-position: 100% 0, 0 0, 0 0, 0 0;
-    background-repeat: no-repeat;
-  }
-  .gold-button.is-lit {
-    box-shadow: 0 3px 16px -4px #c28b40a1, 0 0 6px #f4c2784d;
-  }
-  .gold-button.header-mail.is-lit::after, .gold-button.is-lit:not(.header-mail)::before {
-    opacity: 1;
-    transition-duration: .15s;
-    animation: gold-sheen .86s cubic-bezier(.22, .58, .36, 1) both;
-  }
-  @keyframes gold-sheen {
-    to { background-position: 0 0, 0 0, 0 0, 0 0; }
-  }
-}
-.header-mail::before, .contact-mail::before {
+.header-mail::before, .contact-mail::before, .actions .button[href^="mailto:"]::before {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='4.5' width='20' height='15' rx='1.8'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
 }
 .menu-toggle { display: none; align-items: center; gap: 9px; min-height: 44px; padding: 0 0 0 14px; border: 0; background: transparent; color: white; }
@@ -211,10 +173,8 @@ a.gold-button {
 .actions .button, .service-hero .button { min-width: 204px; }
 .section { padding-block: 72px; }
 .section-muted { background: var(--surface); color: #222; color-scheme: light; }
-.section-muted a:hover { color: #234d70; }
+.section-muted a:not(.button):hover { color: #234d70; }
 .section-muted :focus-visible { outline-color: #385c7b; }
-.section-muted .button { background: #333; border-color: #333; color: white; }
-.section-muted .button:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
 ul { margin-block: 20px; padding-left: 24px; }
 li + li { margin-top: 10px; }
 .services, .about, .contacts { padding-block: clamp(44px, 4vw, 60px); }
@@ -311,8 +271,14 @@ li + li { margin-top: 10px; }
   justify-content: center;
   gap: 12px;
   min-height: 46px;
+  background: var(--button-ink);
+  color: white;
   font-weight: 700;
   text-decoration: none;
+}
+.contact-route:is(:hover, :focus-visible), .requisites-download:is(:hover, :focus-visible) {
+  background: #304c65;
+  color: white;
 }
 .contacts-layout {
   display: grid;
@@ -456,7 +422,8 @@ li + li { margin-top: 10px; }
   .header-actions { gap: 8px; }
   .header-actions a { width: 44px; }
   .header-actions a span { display: none; }
-  .header-actions .header-call { border: 1px solid var(--gold); }
+  .header-actions .header-call { border: 1px solid #ffffff75; border-radius: 3px; }
+  .header-actions .header-mail { padding: 0; }
   .footer-bottom { display: grid; grid-template-columns: 1fr auto; justify-items: start; }
   .footer-bottom .scroll-top { grid-area: 1 / 2; justify-self: end; }
   .footer-copyright { grid-row: 2; }
@@ -485,8 +452,8 @@ li + li { margin-top: 10px; }
   .brand img { width: 36px; }
   .brand span { font-size: 1.75rem; }
   .header-actions { margin-left: auto; gap: 0; }
+  .header-actions a, .header-actions a:is(:hover, :focus-visible) { border: 0; background: transparent; }
   .header-actions .header-call { border: 0; }
-  .header-actions .header-mail, .header-actions .header-mail:hover { padding: 0; background: transparent; color: var(--gold-light); box-shadow: none; }
   .header-actions a::before { width: 22px; height: 22px; }
   .menu-toggle { display: inline-flex; order: 1; position: relative; }
   .menu-toggle::after { content: ""; position: absolute; left: 0; width: 1px; height: 22px; background: #555; }
@@ -621,14 +588,16 @@ li + li { margin-top: 10px; }
 .consent-primary { background: #333; color: white; border-color: #333; }
 .consent-primary:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
 .reading-progress { position: fixed; z-index: 900; inset: 0 0 auto; height: 3px; pointer-events: none; }
-.reading-progress span { display: block; height: 100%; background: var(--gold) var(--gold-metal); transform: scaleX(0); transform-origin: left; }
+.reading-progress span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 .scroll-top { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px; border: 0; background: transparent; color: white; font-size: .8125rem; white-space: nowrap; }
 .scroll-top::after { width: 18px; margin-left: 10px; transform: rotate(-90deg); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .reveal-pending { opacity: 0; transform: translateY(16px); }
   .reveal-pending.reveal-visible { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
-  .button:not(.gold-button), .consent-button { transition: background-color .2s ease, border-color .2s ease; }
+  .button, .header-actions a, .contact-route, .requisites-download, .consent-button {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
 }
 @media (max-width: 640px) {
   .consent-banner { grid-template-columns: 1fr; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); gap: 10px; }
@@ -637,7 +606,7 @@ li + li { margin-top: 10px; }
 .consent-banner :focus-visible { outline-color: #555; }
 @media print { .consent-banner, .consent-footer, .scroll-top, .reading-progress { display: none !important; } }
 
-.button, .menu-toggle, #navigation a, .service-links a, .consent-button, .consent-footer, .scroll-top { border-radius: 0; }
+.menu-toggle, #navigation a, .service-links a, .consent-button, .consent-footer, .scroll-top { border-radius: 0; }
 .scroll-top:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
 
 @media print { .site-header { position: static; } section, .service-links a, .service-links h3 { scroll-margin-top: 0; } }

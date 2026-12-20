@@ -35,42 +35,6 @@ if (menuButton && navigation) {
   narrowScreen.addEventListener('change', () => closeMenu());
 }
 
-
-// Paint only the hovered button, at most once per frame.
-(() => {
-  const canLight = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  for (const button of document.querySelectorAll('.gold-button')) {
-    let frame = 0;
-    let x, y;
-    function paint() {
-      frame = 0;
-      const box = button.getBoundingClientRect();
-      button.style.setProperty('--light-x', (x - box.left) + 'px');
-      button.style.setProperty('--light-y', (y - box.top) + 'px');
-      button.classList.add('is-lit');
-    }
-    function follow(event) {
-      if (!canLight.matches || event.pointerType === 'touch') return;
-      if (narrowScreen.matches && button.classList.contains('header-mail')) return;
-      x = event.clientX;
-      y = event.clientY;
-      if (!frame) frame = requestAnimationFrame(paint);
-    }
-    function fade() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      button.classList.remove('is-lit');
-    }
-    button.addEventListener('pointerenter', follow);
-    button.addEventListener('pointermove', follow);
-    button.addEventListener('pointerleave', fade);
-    button.addEventListener('pointercancel', fade);
-    window.addEventListener('blur', fade);
-    canLight.addEventListener('change', fade);
-    narrowScreen.addEventListener('change', fade);
-  }
-})();
-
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && 'IntersectionObserver' in window) {

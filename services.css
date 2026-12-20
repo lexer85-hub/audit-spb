@@ -73,10 +73,7 @@ main svg {
   color: #f0f1f3;
 }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
-.service-actions .button { min-height: 52px; --button-border: 1px; gap: 11px; }
 .service-actions svg { width: 20px; height: 20px; }
-.service-actions .button-outline { border-color: #ffffffb3; }
-.service-actions .button-outline:not(:hover) { background: #10121659; }
 
 .service-others :focus-visible { outline-color: var(--bronze); }
 .service-points {
@@ -124,7 +121,6 @@ main svg {
 .service-outcome p + p { margin-top: 14px; }
 .service-outcome strong { color: white; white-space: nowrap; }
 .service-outcome .service-actions { gap: 10px 24px; }
-.service-outcome .button { background: white; border-color: white; color: var(--ink); }
 .service-outcome a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
 .service-outcome a:not(.button):hover { color: var(--gold-light); }
 .service-outcome :focus-visible { outline-color: var(--gold-light); }

@@ -181,7 +181,7 @@ ul { margin-block: 20px; padding-left: 24px; }
 li + li { margin-top: 10px; }
 .services, .about, .contacts { padding-block: clamp(44px, 4vw, 60px); }
 .services, .contacts { background: white; color: #1b2028; color-scheme: light; }
-.about { background: var(--background); color: white; }
+.about { background: var(--navy); color: white; }
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -204,9 +204,9 @@ li + li { margin-top: 10px; }
   margin: 0;
   padding-block: 15px;
   text-wrap: pretty;
-  border-top: 1px solid #414141;
+  border-top: 1px solid var(--navy-divider);
 }
-.about-principles li:last-child { border-bottom: 1px solid #414141; }
+.about-principles li:last-child { border-bottom: 1px solid var(--navy-divider); }
 .about-principles svg, .contact-row svg {
   flex: none;
   fill: none;
@@ -539,6 +539,7 @@ li + li { margin-top: 10px; }
   .hero, .service-hero { display: block; min-height: auto; padding-block: 24px; }
   .section { padding-block: 24px; }
   .about-layout, .service-links, .contacts-layout { display: block; }
+  .about-principles { --navy-divider: #414141; }
   .contact-card { background: white; color: black; }
   .service-cover { display: block; min-height: auto; padding: 6px 0; background: white; color: black; }
   .footer-services, .footer-brand nav, .footer-route::after, .footer-brand img, .footer-download, .requisites-download { display: none !important; }

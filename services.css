@@ -25,9 +25,8 @@ main svg {
 }
 .section, .service-others { padding-block: clamp(44px, 4.5vw, 64px); }
 .service-hero {
-  isolation: isolate;
-  position: relative;
-  padding: clamp(28px, 3vw, 46px) 0 clamp(56px, 5vw, 80px);
+  padding: 16px 0 40px;
+  overflow: clip;
   background: #101216;
   color: white;
 }
@@ -192,12 +191,13 @@ main svg {
 }
 @media (max-width: 720px) {
   .section, .service-others { padding-block: 38px; }
-  .service-hero { padding: 22px 0 51vw; }
-  .service-photo, .service-hero::before { top: auto; height: 70vw; object-position: right center; }
-  .service-hero::before { background: linear-gradient(180deg, #101216 1%, #101216cc 18%, transparent 46%); }
-  .service-trail { font-size: .8125rem; margin-bottom: 24px; }
+  .service-hero { padding: 22px 0 40vw; }
+  .service-photo { left: auto; width: 140%; max-width: none; object-fit: contain; object-position: right bottom; }
+  .service-hero::before { top: auto; height: 70vw; background: linear-gradient(180deg, #101216 1%, #101216cc 18%, transparent 46%); }
+  .service-trail { font-size: .8125rem; margin-bottom: 16px; }
   .service-trail, .service-trail a { column-gap: 11px; }
   .service-hero h1 { max-width: 12em; font-size: clamp(1.8rem, 9.2vw, 2.75rem); }
+  .service-hero .long-title { max-width: 13em; font-size: clamp(1.375rem, 7.5vw, 2.5rem); }
   .service-hero p { max-width: 100%; margin-top: 16px; }
   .service-actions { margin-top: 22px; gap: 10px; }
   .service-points { grid-template-columns: 1fr; margin-top: 24px; }
@@ -229,7 +229,6 @@ main svg {
 @media (max-width: 540px) and (max-height: 640px) {
   .service-hero .container { display: flex; flex-direction: column; }
   .service-hero p { order: 1; }
-  .service-hero { padding-bottom: 60vw; }
 }
 @media print {
   .service-photo, .service-hero::before, .service-trail, .service-actions, .service-others { display: none; }

@@ -18,6 +18,11 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = 'https://audit-spb.ru/'
 DEFAULT_URL = 'https://lexer85-hub.github.io/audit-spb/'
+SERVICE_PAGES = {
+    'service-accounting-policy': 'uchetnaya-politika.html',
+    'service-financial-analysis': 'proverka-finansovogo-sostoyaniya.html',
+    'service-consulting': 'buhgalterskie-nalogovye-konsultacii.html',
+}
 VERIFICATION_FILES = {
     'google55676c936f3df7f0.html': 'google-site-verification: google55676c936f3df7f0.html',
     'yandex_543f725de89851ae.html': '''<html>
@@ -154,10 +159,19 @@ def validate_homepage(directory, base_url, pages):
         require(service_id.startswith(base_url + '#') and len(service_id) > len(base_url) + 1,
                 'Incorrect service identifier')
         service_ids.append(service_id)
-        url = urlsplit(service.get('url', ''))
-        require(url._replace(fragment='').geturl() == base_url and unquote(url.fragment) in page.ids,
-                f'Service URL must point to an existing homepage section: {service.get("url")}')
-        service_urls.append(url.geturl())
+        service_key = service_id.removeprefix(base_url + '#')
+        destination = SERVICE_PAGES.get(service_key)
+        expected_url = base_url + (destination or '#methodology')
+        require(service.get('url') == expected_url, f'Incorrect catalog service URL: {service_key}')
+        if destination:
+            target = pages.get(directory / destination)
+            require(target is not None, f'Missing service page: {destination}')
+            require(destination in page.refs, f'Service page is missing a homepage link: {destination}')
+            validate_service_page(target, expected_url, service_id, organization_id)
+        else:
+            require(service_key == 'service-accounting-methodology' and 'methodology' in page.ids,
+                    f'Missing homepage service section: {service_key}')
+        service_urls.append(expected_url)
     require(len(set(service_ids + [organization_id, website['@id']])) == 6
             and len(set(service_urls)) == 4, 'Duplicate structured entities or catalog services')
     for asset in (social_image, organization.get('logo', '')):
@@ -168,8 +182,10 @@ def validate_homepage(directory, base_url, pages):
     namespace = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     sitemap = ET.parse(directory / 'sitemap.xml')
     entries = sitemap.findall('sm:url', namespace)
-    require([entry.findtext('sm:loc', namespaces=namespace) for entry in entries] == [base_url],
-            'Sitemap must contain only the indexable canonical homepage')
+    expected_urls = {base_url} | {base_url + name for name in SERVICE_PAGES.values()}
+    require(len(entries) == len(expected_urls)
+            and {entry.findtext('sm:loc', namespaces=namespace) for entry in entries} == expected_urls,
+            'Sitemap must contain the homepage and all canonical service pages')
     today = datetime.now(ZoneInfo('Europe/Moscow')).date()
     for entry in entries:
         lastmod = entry.findtext('sm:lastmod', namespaces=namespace) or ''
@@ -183,6 +199,29 @@ def validate_homepage(directory, base_url, pages):
     return organization
 
 
+def validate_service_page(page, url, service_id, organization_id):
+    require(len(page.titles) == 1 and page.titles[0], f'Invalid service title: {page.path.name}')
+    require(sum(tag == 'h1' for tag, _ in page.tags) == 1, f'Expected one H1: {page.path.name}')
+    canonical = [data.get('href') for tag, data in page.tags
+                 if tag == 'link' and data.get('rel') == 'canonical']
+    require(canonical == [url], f'Incorrect canonical: {page.path.name}')
+    descriptions = [data.get('content', '').strip() for tag, data in page.tags
+                    if tag == 'meta' and data.get('name') == 'description']
+    require(len(descriptions) == 1 and descriptions[0], f'Missing description: {page.path.name}')
+    for tag, data in page.tags:
+        if tag == 'meta' and data.get('name', '').lower() in ('robots', 'googlebot', 'yandex'):
+            directives = set(re.split(r'[,\s]+', data.get('content', '').lower()))
+            require(not directives.intersection(('noindex', 'none')), f'Service page blocked: {page.path.name}')
+    require(not any(tag == 'meta' and data.get('http-equiv', '').lower() == 'refresh'
+                    for tag, data in page.tags), f'Service page must not redirect: {page.path.name}')
+    services = [item for schema in page.schemas for item in schema.get('@graph', [])
+                if item.get('@type') == 'Service']
+    require(len(services) == 1 and services[0].get('url') == url
+            and services[0].get('@id') == service_id
+            and services[0].get('provider', {}).get('@id') == organization_id,
+            f'Service metadata does not match the homepage catalog: {page.path.name}')
+
+
 def validate_site(directory, base_url):
     pages = {p: Page(p) for p in directory.rglob('*.html')}
     validate_verification_files(directory)
@@ -194,7 +233,8 @@ def validate_site(directory, base_url):
         page_url = base_url + quote(path.relative_to(directory).as_posix())
         canonical = [data.get('href') for tag, data in page.tags
                      if tag == 'link' and data.get('rel') == 'canonical']
-        require(canonical == [base_url], f'Incorrect canonical: {path.name}')
+        expected_canonical = page_url if path.name in SERVICE_PAGES.values() else base_url
+        require(canonical == [expected_canonical], f'Incorrect canonical: {path.name}')
         for ref in page.refs:
             url = urlsplit(urljoin(page_url, ref))
             if url.scheme not in ('http', 'https') or url.netloc != base.netloc:

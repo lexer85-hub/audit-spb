@@ -62,6 +62,17 @@ section, article { scroll-margin-top: 104px; }
 .section-muted :focus-visible { outline-color: #385c7b; }
 .section-muted .button { background: #333; border-color: #333; color: white; }
 .section-muted .button:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
+.service-landing-hero { padding-block: clamp(36px, 7vw, 78px); }
+.service-landing-hero h1 { max-width: 24ch; margin-bottom: 20px; font-size: clamp(2rem, 5vw, 3.65rem); }
+.service-landing-hero p, .service-landing-result p { max-width: 70ch; }
+.service-landing-trail { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 24px; color: #d3d3d3; font-size: .9rem; }
+.service-landing-trail a, .service-landing-related a { text-decoration: underline; text-underline-offset: 3px; }
+.service-landing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.service-landing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 56px; }
+.service-landing-grid h2, .service-landing-result h2 { margin-bottom: 14px; font-size: clamp(1.45rem, 3vw, 2rem); }
+.service-landing-grid ul, .service-landing-related { padding-inline-start: 22px; }
+.service-landing-grid li + li, .service-landing-related li + li { margin-top: 8px; }
+.service-landing-related { margin-top: 14px; }
 .intro { text-align: center; }
 .intro p { max-width: 760px; margin-inline: auto; font-size: 1.125rem; }
 .service-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; margin-top: 32px; }

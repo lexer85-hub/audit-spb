@@ -10,6 +10,7 @@ build_checks = runpy.run_path(str(ROOT / 'scripts/build-pages.py'))
 Page = build_checks['Page']
 build_checks['validate_verification_files'](ROOT)
 verification_paths = {ROOT / name for name in build_checks['VERIFICATION_FILES']}
+indexable_paths = {ROOT / 'index.html'} | {ROOT / name for name in build_checks['SERVICE_PAGES'].values()}
 
 pages = {p.resolve(): Page(p) for p in [*ROOT.glob('*.html'), *ROOT.glob('blog/*.html')]}
 errors = []
@@ -41,7 +42,7 @@ assert 'mailto:stak@audit-spb.ru' in text and 'tel:+79112158515' in text
 schema = build_checks['validate_homepage'](ROOT, 'https://audit-spb.ru/', pages)
 assert schema['telephone'] == '+79112158515'
 for page in pages.values():
-    if page.path.name != 'index.html' and page.path not in verification_paths:
+    if page.path not in indexable_paths | verification_paths:
         assert any(tag == 'meta' and data.get('name') == 'robots' and 'noindex' in data['content'] for tag,data in page.tags)
 if errors:
     raise SystemExit('\n'.join(errors))

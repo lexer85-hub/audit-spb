@@ -21,6 +21,7 @@ DEFAULT_URL = 'https://lexer85-hub.github.io/audit-spb/'
 SERVICE_PAGES = {
     'service-accounting-policy': 'uchetnaya-politika.html',
     'service-financial-analysis': 'proverka-finansovogo-sostoyaniya.html',
+    'service-accounting-methodology': 'metodologiya-ucheta.html',
     'service-consulting': 'buhgalterskie-nalogovye-konsultacii.html',
 }
 VERIFICATION_FILES = {
@@ -149,6 +150,7 @@ def validate_homepage(directory, base_url, pages):
     catalog = organization.get('hasOfferCatalog', {})
     offers = catalog.get('itemListElement', [])
     require(catalog.get('@type') == 'OfferCatalog' and len(offers) == 4, 'Expected four catalog offers')
+    require('methodology' in page.ids, 'Missing legacy homepage anchor: #methodology')
     service_ids, service_urls = [], []
     for offer in offers:
         service = offer.get('itemOffered', {})
@@ -161,16 +163,13 @@ def validate_homepage(directory, base_url, pages):
         service_ids.append(service_id)
         service_key = service_id.removeprefix(base_url + '#')
         destination = SERVICE_PAGES.get(service_key)
-        expected_url = base_url + (destination or '#methodology')
+        require(destination is not None, f'Unknown catalog service: {service_key}')
+        expected_url = base_url + destination
         require(service.get('url') == expected_url, f'Incorrect catalog service URL: {service_key}')
-        if destination:
-            target = pages.get(directory / destination)
-            require(target is not None, f'Missing service page: {destination}')
-            require(destination in page.refs, f'Service page is missing a homepage link: {destination}')
-            validate_service_page(target, expected_url, service_id, organization_id)
-        else:
-            require(service_key == 'service-accounting-methodology' and 'methodology' in page.ids,
-                    f'Missing homepage service section: {service_key}')
+        target = pages.get(directory / destination)
+        require(target is not None, f'Missing service page: {destination}')
+        require(destination in page.refs, f'Service page is missing a homepage link: {destination}')
+        validate_service_page(target, expected_url, service_id, organization_id)
         service_urls.append(expected_url)
     require(len(set(service_ids + [organization_id, website['@id']])) == 6
             and len(set(service_urls)) == 4, 'Duplicate structured entities or catalog services')

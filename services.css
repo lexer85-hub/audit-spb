@@ -112,7 +112,7 @@ main svg {
   transform: rotate(-45deg);
 }
 .service-outcome {
-  background: var(--ink);
+  background: var(--navy);
   color: white;
   padding: clamp(28px, 3vw, 44px);
   border-top: 3px solid var(--gold);

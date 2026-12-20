@@ -86,7 +86,12 @@ if y > H - 65:
 rule(H - 78, GOLD, 1)
 for kind, x in [('phone', LEFT), ('mail', VALUE)]:
     link = ET.fromstring(re.search(fr'<a class="contact-{kind}".*?</a>', PAGE)[0])
-    label(x, H - 47, link.text, 12, BRONZE, 'ArialBold', link.get('href'))
+    text = link.text
+    if kind == 'phone':
+        text = re.search(r'<span id="contact-number">([^<]+)</span>', PAGE)[1]
+        if 'tel:' + re.sub(r'[^+0-9]', '', text) != link.get('href'):
+            raise ValueError('Contact number and call link do not match')
+    label(x, H - 47, text, 12, BRONZE, 'ArialBold', link.get('href'))
 pdf.showPage()
 pdf.save()
 print(OUTPUT)

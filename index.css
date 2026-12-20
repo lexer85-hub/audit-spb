@@ -87,7 +87,7 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
 }
 .header-actions { gap: 24px; }
 .header-actions a { gap: 9px; justify-content: center; }
-.header-actions a::before, .contact-details a::before {
+.header-actions a::before, .contact-details a::before, .footer-phone::before {
   content: "";
   flex: none;
   width: 20px;
@@ -96,7 +96,7 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
-.header-call::before, .contact-phone::before {
+.header-call::before, .contact-phone::before, .footer-phone::before {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4.6 3H8l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v3.4a2 2 0 0 1-2.2 1.9A18.2 18.2 0 0 1 2.7 5.2 2 2 0 0 1 4.6 3Z'/%3E%3C/svg%3E");
   color: var(--gold-light);
 }
@@ -208,7 +208,7 @@ a.gold-button {
 .hero .eyebrow, .hero-description { text-shadow: 0 2px 8px rgb(0 0 0 / .25); }
 .hero-description { font-size: 1.25rem; line-height: 1.5; margin-top: 24px; max-width: 650px; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-.actions .button { min-width: 204px; }
+.actions .button, .service-hero .button { min-width: 204px; }
 .section { padding-block: 72px; }
 .section-muted { background: var(--surface); color: #222; color-scheme: light; }
 .section-muted a:hover { color: #234d70; }
@@ -327,6 +327,8 @@ li + li { margin-top: 10px; }
 .contact-hours, .contact-routes h3 { font-size: 1.125rem; }
 .contact-row p { margin-top: 4px; color: #50555d; }
 .contact-details { display: flex; flex-direction: column; align-items: start; margin-top: 10px; }
+.contact-call { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; }
+#contact-number { color: #50555d; white-space: nowrap; -webkit-user-select: all; user-select: all; }
 .contact-details a {
   display: inline-flex;
   align-items: center;
@@ -411,7 +413,7 @@ li + li { margin-top: 10px; }
 .footer-heading, .footer-phone { font-size: 1.125rem; font-weight: bold; color: white; line-height: 36px; margin-bottom: 6px; }
 .footer-services a[aria-current] { color: var(--gold-light); }
 .footer-office p + p { margin: 0; }
-.footer-phone { font-size: 1.25rem; }
+.footer-phone { gap: 9px; }
 .footer-email, .footer-route, .footer-download { gap: 8px; margin-top: 8px; color: var(--gold-light); }
 .footer-download::after { width: 17px; }
 .footer-bottom {

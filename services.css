@@ -73,7 +73,7 @@ main svg {
   color: #f0f1f3;
 }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
-.service-actions .button { min-height: 52px; border-width: 1px; gap: 11px; }
+.service-actions .button { min-height: 52px; --button-border: 1px; gap: 11px; }
 .service-actions svg { width: 20px; height: 20px; }
 .service-actions .button-outline { border-color: #ffffffb3; }
 .service-actions .button-outline:not(:hover) { background: #10121659; }

@@ -101,27 +101,47 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
   color: var(--gold-light);
 }
 .header-actions .header-call:hover { color: var(--gold-light); }
-.header-actions .header-mail, .contact-route, .requisites-download {
-  padding: 6px 20px;
+.header-mail, .contact-route, .requisites-download { padding: 6px 20px; }
+.button {
+  --button-border: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: var(--button-border) solid white;
+  background: white;
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.button:not(.gold-button):hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
+.button-outline { background: transparent; color: white; }
+a.gold-button {
+  border-color: transparent;
   color: #17191c;
   background-color: var(--gold-light);
   background-image: var(--gold-fill);
+  background-origin: border-box;
 }
-.header-actions .header-mail:hover, .contact-route:hover, .requisites-download:hover {
+.gold-button:hover {
   color: #17191c;
   box-shadow: inset 0 0 0 4em #fff0c72e;
 }
 /* Keep the light behind the label and the existing mail, route and download icons. */
 @media screen and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :is(.header-mail, .contact-route, .requisites-download) {
+  .gold-button {
     position: relative;
     isolation: isolate;
     transition: box-shadow .22s ease;
   }
-  .header-mail::after, .contact-route::before, .requisites-download::before {
+  .gold-button.header-mail::after, .gold-button:not(.header-mail)::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: calc(-1 * var(--button-border, 0px));
     z-index: -1;
     pointer-events: none;
     opacity: 0;
@@ -137,10 +157,10 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
     background-position: 100% 0, 0 0, 0 0, 0 0;
     background-repeat: no-repeat;
   }
-  .header-actions .header-mail.is-lit, .contact-route.is-lit, .requisites-download.is-lit {
+  .gold-button.is-lit {
     box-shadow: 0 3px 16px -4px #c28b40a1, 0 0 6px #f4c2784d;
   }
-  .header-mail.is-lit::after, .contact-route.is-lit::before, .requisites-download.is-lit::before {
+  .gold-button.header-mail.is-lit::after, .gold-button.is-lit:not(.header-mail)::before {
     opacity: 1;
     transition-duration: .15s;
     animation: gold-sheen .86s cubic-bezier(.22, .58, .36, 1) both;
@@ -189,9 +209,6 @@ section { scroll-margin-top: calc(var(--header-height) + 1px); }
 .hero-description { font-size: 1.25rem; line-height: 1.5; margin-top: 24px; max-width: 650px; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 .actions .button { min-width: 204px; }
-.button { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 12px 24px; border: 2px solid white; background: white; color: #1a1a1a; font-size: 1rem; font-weight: 700; text-decoration: none; line-height: 1.4; }
-.button:hover { background: var(--button-hover); border-color: var(--button-hover-border); color: #222; }
-.button-outline { background: transparent; color: white; }
 .section { padding-block: 72px; }
 .section-muted { background: var(--surface); color: #222; color-scheme: light; }
 .section-muted a:hover { color: #234d70; }
@@ -609,7 +626,7 @@ li + li { margin-top: 10px; }
   html { scroll-behavior: smooth; }
   .reveal-pending { opacity: 0; transform: translateY(16px); }
   .reveal-pending.reveal-visible { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
-  .button, .consent-button { transition: background-color .2s ease, border-color .2s ease; }
+  .button:not(.gold-button), .consent-button { transition: background-color .2s ease, border-color .2s ease; }
 }
 @media (max-width: 640px) {
   .consent-banner { grid-template-columns: 1fr; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); gap: 10px; }

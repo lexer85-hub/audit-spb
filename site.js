@@ -39,7 +39,7 @@ if (menuButton && navigation) {
 // Paint only the hovered button, at most once per frame.
 (() => {
   const canLight = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  for (const button of document.querySelectorAll('.header-mail, .contact-route, .requisites-download')) {
+  for (const button of document.querySelectorAll('.gold-button')) {
     let frame = 0;
     let x, y;
     function paint() {

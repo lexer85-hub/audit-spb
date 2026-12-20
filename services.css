@@ -1,6 +1,5 @@
 /* Shared by the individual service pages. */
 .service-page {
-  --gold: #c3a16a;
   --ink: #1b2028;
   --line: #dedfe1;
   background: white;
@@ -9,8 +8,6 @@
 }
 .site-header, .site-footer, .service-hero, .service-outcome { color-scheme: dark; }
 .site-header { color: white; }
-#navigation a[aria-current="location"] { text-decoration-color: var(--gold); }
-.reading-progress span { background: var(--gold); }
 .skip-link { z-index: 950; }
 main { line-height: 1.6; }
 main h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); letter-spacing: -.025em; }
